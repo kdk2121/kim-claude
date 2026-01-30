@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>클로드 코드 효과적 활용 가이드</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'WenQuanYi Zen Hei', sans-serif;
+            background: #fff;
+            color: #1a1a2e;
+            line-height: 1.7;
+            font-size: 11pt;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            page-break-after: always;
+        }
+
+        /* 표지 */
+        .cover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover-icon {
+            font-size: 80pt;
+            margin-bottom: 20mm;
+        }
+
+        .cover h1 {
+            font-size: 28pt;
+            font-weight: 900;
+            margin-bottom: 8mm;
+            letter-spacing: -1px;
+        }
+
+        .cover .subtitle {
+            font-size: 14pt;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 30mm;
+        }
+
+        .cover .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 3mm 8mm;
+            border-radius: 20px;
+            font-size: 10pt;
+            backdrop-filter: blur(10px);
+        }
+
+        /* 내용 페이지 */
+        .content-page {
+            background: #fff;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 5mm;
+            border-bottom: 2px solid #667eea;
+            margin-bottom: 8mm;
+        }
+
+        .page-header .logo {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 10pt;
+        }
+
+        .page-header .page-num {
+            color: #999;
+            font-size: 9pt;
+        }
+
+        h2 {
+            font-size: 16pt;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin: 8mm 0 5mm 0;
+            display: flex;
+            align-items: center;
+            gap: 3mm;
+        }
+
+        h2 .num {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 8mm;
+            height: 8mm;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11pt;
+        }
+
+        h3 {
+            font-size: 11pt;
+            font-weight: 500;
+            color: #666;
+            margin: 4mm 0 2mm 0;
+        }
+
+        .bad { color: #e74c3c; }
+        .good { color: #27ae60; }
+
+        .code-block {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 4mm 5mm;
+            margin: 2mm 0 4mm 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 9.5pt;
+            color: #2d3436;
+            border-radius: 0 4px 4px 0;
+            white-space: pre-wrap;
+        }
+
+        .code-block.bad-example {
+            border-left-color: #e74c3c;
+            background: #fdf2f2;
+        }
+
+        .code-block.good-example {
+            border-left-color: #27ae60;
+            background: #f0fdf4;
+        }
+
+        .tip {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            padding: 3mm 5mm;
+            border-radius: 6px;
+            font-size: 10pt;
+            color: #667eea;
+            margin: 3mm 0 6mm 0;
+        }
+
+        .tip::before {
+            content: "→ ";
+            font-weight: bold;
+        }
+
+        /* 테이블 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 4mm 0;
+            font-size: 10pt;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3mm 4mm;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        td {
+            padding: 3mm 4mm;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+
+        /* 핵심 원칙 카드 */
+        .principle-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 5mm;
+            margin: 3mm 0;
+        }
+
+        .principle-card h4 {
+            color: #667eea;
+            font-size: 11pt;
+            margin-bottom: 2mm;
+        }
+
+        .principle-card p {
+            font-size: 10pt;
+            color: #555;
+        }
+
+        /* 템플릿 박스 */
+        .template-box {
+            background: linear-gradient(135deg, #1a1a2e, #2d2d44);
+            color: #fff;
+            padding: 6mm;
+            border-radius: 8px;
+            margin: 5mm 0;
+        }
+
+        .template-box h4 {
+            color: #667eea;
+            margin-bottom: 4mm;
+            font-size: 12pt;
+        }
+
+        .template-box pre {
+            font-family: 'Consolas', monospace;
+            font-size: 9.5pt;
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .template-box .label {
+            color: #ffd43b;
+        }
+
+        /* 요약 박스 */
+        .summary-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8mm;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 10mm;
+        }
+
+        .summary-box h3 {
+            color: white;
+            font-size: 14pt;
+            margin-bottom: 5mm;
+        }
+
+        .summary-box p {
+            font-size: 11pt;
+            line-height: 1.9;
+            opacity: 0.95;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5mm;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 표지 -->
+<div class="page cover">
+    <div class="cover-icon">🤖</div>
+    <h1>클로드 코드<br>효과적 활용 가이드</h1>
+    <p class="subtitle">최선의 결과물을 이끌어내는 질문법</p>
+    <div class="badge">Based on Real Session Data</div>
+</div>
+
+<!-- 페이지 2 -->
+<div class="page content-page">
+    <div class="page-header">
+        <span class="logo">Claude Code Guide</span>
+        <span class="page-num">01</span>
+    </div>
+
+    <h2><span class="num">1</span> 단계별로 명확하게 요청하기</h2>
+    <h3 class="bad">❌ 안 좋은 예</h3>
+    <div class="code-block bad-example">유튜브 채널 만들어줘</div>
+    <h3 class="good">✅ 좋은 예</h3>
+    <div class="code-block good-example">1단계: 이 블로그(sonpt_official)의 "대표가치관" 카테고리 글 전체를 크롤링해줘
+2단계: 크롤링한 내용을 분석해서 유튜브 콘텐츠 기획안을 만들어줘
+3단계: 최신 유튜브 트렌드 100개 이상 분석해서 기획안을 보완해줘</div>
+    <div class="tip">단계를 나누면 각 단계에서 피드백을 줄 수 있고, 방향 수정이 가능합니다</div>
+
+    <h2><span class="num">2</span> 구체적인 숫자와 기준 제시하기</h2>
+    <h3 class="bad">❌ 안 좋은 예</h3>
+    <div class="code-block bad-example">트렌드 분석해줘</div>
+    <h3 class="good">✅ 좋은 예</h3>
+    <div class="code-block good-example">유튜브 트렌드 100개 이상 분석해줘
+2025-2026 알고리즘 변화, 피트니스 채널 성공 전략 포함해서</div>
+    <div class="tip">"많이", "충분히" 대신 숫자로 기준을 명시하세요</div>
+
+    <h2><span class="num">3</span> 최종 산출물 형태를 명확히 하기</h2>
+    <h3 class="bad">❌ 안 좋은 예</h3>
+    <div class="code-block bad-example">유튜브 대본 써줘</div>
+    <h3 class="good">✅ 좋은 예</h3>
+    <div class="code-block good-example">시리즈 1 전체 대본 작성해줘
+- 각 회차별 상세 스크립트 (시간 표시 포함)
+- 쇼츠 12개 대본
+- 썸네일 가이드
+- 제작 체크리스트</div>
+    <div class="tip">어떤 파일들이 어떤 형식으로 나와야 하는지 명시하세요</div>
+</div>
+
+<!-- 페이지 3 -->
+<div class="page content-page">
+    <div class="page-header">
+        <span class="logo">Claude Code Guide</span>
+        <span class="page-num">02</span>
+    </div>
+
+    <h2><span class="num">4</span> 참고할 자료와 맥락 제공하기</h2>
+    <h3 class="bad">❌ 안 좋은 예</h3>
+    <div class="code-block bad-example">내 블로그 분석해줘</div>
+    <h3 class="good">✅ 좋은 예</h3>
+    <div class="code-block good-example">블로그 ID: sonpt_official
+카테고리: 대표가치관 (categoryNo=37)
+목표: 78개 글 + 이미지 전체 수집
+용도: 유튜브 콘텐츠 기획 소스로 활용</div>
+    <div class="tip">URL, ID, 카테고리 번호 등 기술적 정보를 정확히 제공하세요</div>
+
+    <h2><span class="num">5</span> 검토와 수정을 요청하기</h2>
+    <div class="code-block good-example">기획안 V1 만들어줘 → 확인 →
+트렌드 분석 반영해서 V2로 수정해줘 → 확인 →
+진정성 버전으로 대본 스타일 조정해줘</div>
+    <div class="tip">한 번에 완벽을 기대하지 말고, 반복적으로 다듬으세요</div>
+
+    <h2><span class="num">6</span> 문제 상황에서의 질문법</h2>
+    <div class="two-col">
+        <div>
+            <h3>기술적 장애물</h3>
+            <div class="code-block">WebFetch로 네이버 블로그 접근이 안 되네.
+다른 방법 있어?
+→ API 방식으로 우회 → 성공</div>
+        </div>
+        <div>
+            <h3>결과물 수정</h3>
+            <div class="code-block">대본이 너무 딱딱해.
+더 자연스럽고 진정성 있게 수정해줘
+블로그 원문의 따뜻한 어투를 살려서</div>
+        </div>
+    </div>
+
+    <h2><span class="num">7</span> 실제 효과적이었던 요청 패턴</h2>
+    <table>
+        <tr><th>요청 유형</th><th>효과적인 패턴</th></tr>
+        <tr><td><strong>크롤링</strong></td><td>블로그ID + 카테고리 + 수집 범위 명시</td></tr>
+        <tr><td><strong>분석</strong></td><td>분석 포인트 개수 + 포함해야 할 관점 지정</td></tr>
+        <tr><td><strong>기획</strong></td><td>시리즈/회차 구조 + 타겟 독자 + 차별점 명시</td></tr>
+        <tr><td><strong>대본</strong></td><td>길이(분) + 구조(훅/본론/CTA) + 톤앤매너 지정</td></tr>
+        <tr><td><strong>수정</strong></td><td>기존 버전 참조 + 변경 포인트 구체화</td></tr>
+    </table>
+</div>
+
+<!-- 페이지 4 -->
+<div class="page content-page">
+    <div class="page-header">
+        <span class="logo">Claude Code Guide</span>
+        <span class="page-num">03</span>
+    </div>
+
+    <h2><span class="num">8</span> 핵심 원칙 3가지</h2>
+
+    <div class="principle-card">
+        <h4>1️⃣ 맥락을 충분히 제공할 것</h4>
+        <p>클로드는 당신의 블로그, 비즈니스, 타겟 고객을 모릅니다. 배경 정보가 많을수록 결과물이 정확해집니다.</p>
+    </div>
+
+    <div class="principle-card">
+        <h4>2️⃣ 단계별로 확인하며 진행할 것</h4>
+        <p>복잡한 작업은 중간중간 확인하면서 방향을 조정하세요. 한 번에 다 시키면 엉뚱한 결과가 나올 수 있습니다.</p>
+    </div>
+
+    <div class="principle-card">
+        <h4>3️⃣ 구체적인 예시나 기준을 줄 것</h4>
+        <p>"좋게 만들어줘" 보다 "피지컬갤러리 스타일로 해줘" 또는 "8-12분 분량으로 해줘"가 훨씬 효과적입니다.</p>
+    </div>
+
+    <div class="template-box">
+        <h4>📋 실전 템플릿</h4>
+        <pre><span class="label">[목표]</span>
+- 무엇을 달성하고 싶은지
+
+<span class="label">[배경/자료]</span>
+- 참고할 URL, 파일, 데이터
+
+<span class="label">[산출물 형식]</span>
+- 어떤 형태로 결과물을 받고 싶은지
+- 파일명, 구조, 포함할 섹션 등
+
+<span class="label">[제약/기준]</span>
+- 분량, 개수, 스타일 등 구체적 기준
+
+<span class="label">[참고 사례]</span> (선택)
+- 비슷한 예시나 벤치마킹 대상</pre>
+    </div>
+
+    <div class="summary-box">
+        <h3>💡 핵심 요약</h3>
+        <p>
+            클로드 코드는<br>
+            <strong>맥락이 많을수록</strong>, <strong>기준이 명확할수록</strong>, <strong>단계가 나뉠수록</strong><br>
+            더 좋은 결과를 냅니다.<br><br>
+            "대충 알아서 해줘"가 아니라<br>
+            <strong>"이런 조건으로, 이런 형식으로, 이만큼 해줘"</strong>라고 요청하세요.
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
