@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <title>클로드 코드 효과적 활용 가이드</title>
+    <title>클로드 코드 활용 가이드</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
 
@@ -39,22 +39,23 @@
         }
 
         .cover-icon {
-            font-size: 80pt;
-            margin-bottom: 20mm;
+            font-size: 72pt;
+            margin-bottom: 15mm;
         }
 
         .cover h1 {
-            font-size: 28pt;
+            font-size: 26pt;
             font-weight: 900;
-            margin-bottom: 8mm;
+            margin-bottom: 6mm;
             letter-spacing: -1px;
         }
 
         .cover .subtitle {
-            font-size: 14pt;
+            font-size: 13pt;
             font-weight: 300;
             opacity: 0.9;
-            margin-bottom: 30mm;
+            margin-bottom: 25mm;
+            line-height: 1.6;
         }
 
         .cover .badge {
@@ -62,7 +63,6 @@
             padding: 3mm 8mm;
             border-radius: 20px;
             font-size: 10pt;
-            backdrop-filter: blur(10px);
         }
 
         /* 내용 페이지 */
@@ -91,169 +91,212 @@
         }
 
         h2 {
-            font-size: 16pt;
+            font-size: 15pt;
             font-weight: 700;
             color: #1a1a2e;
-            margin: 8mm 0 5mm 0;
-            display: flex;
-            align-items: center;
-            gap: 3mm;
+            margin: 7mm 0 4mm 0;
+            padding-bottom: 2mm;
+            border-bottom: 2px solid #eee;
         }
 
-        h2 .num {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            width: 8mm;
-            height: 8mm;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11pt;
+        h2 .emoji {
+            margin-right: 2mm;
         }
 
-        h3 {
-            font-size: 11pt;
-            font-weight: 500;
-            color: #666;
-            margin: 4mm 0 2mm 0;
-        }
-
-        .bad { color: #e74c3c; }
-        .good { color: #27ae60; }
-
-        .code-block {
-            background: #f8f9fa;
-            border-left: 4px solid #667eea;
-            padding: 4mm 5mm;
-            margin: 2mm 0 4mm 0;
-            font-family: 'Consolas', 'Monaco', monospace;
-            font-size: 9.5pt;
-            color: #2d3436;
-            border-radius: 0 4px 4px 0;
-            white-space: pre-wrap;
-        }
-
-        .code-block.bad-example {
-            border-left-color: #e74c3c;
-            background: #fdf2f2;
-        }
-
-        .code-block.good-example {
-            border-left-color: #27ae60;
-            background: #f0fdf4;
-        }
-
-        .tip {
-            background: linear-gradient(135deg, #667eea15, #764ba215);
-            padding: 3mm 5mm;
-            border-radius: 6px;
-            font-size: 10pt;
-            color: #667eea;
-            margin: 3mm 0 6mm 0;
-        }
-
-        .tip::before {
-            content: "→ ";
-            font-weight: bold;
-        }
-
-        /* 테이블 */
-        table {
-            width: 100%;
-            border-collapse: collapse;
+        .compare-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4mm;
             margin: 4mm 0;
+        }
+
+        .bad-box, .good-box {
+            padding: 4mm 5mm;
+            border-radius: 8px;
             font-size: 10pt;
         }
 
-        th {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
+        .bad-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        .bad-box::before {
+            content: "❌ 이렇게 말하면";
+            display: block;
+            font-weight: 700;
+            color: #dc2626;
+            margin-bottom: 2mm;
+            font-size: 9pt;
+        }
+
+        .good-box {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .good-box::before {
+            content: "✅ 이렇게 말하면";
+            display: block;
+            font-weight: 700;
+            color: #16a34a;
+            margin-bottom: 2mm;
+            font-size: 9pt;
+        }
+
+        .result {
+            background: #f8fafc;
+            border-left: 3px solid #667eea;
             padding: 3mm 4mm;
-            text-align: left;
-            font-weight: 500;
+            margin: 3mm 0 5mm 0;
+            font-size: 10pt;
+            color: #475569;
         }
 
-        td {
-            padding: 3mm 4mm;
-            border-bottom: 1px solid #eee;
-        }
-
-        tr:nth-child(even) td {
-            background: #f8f9fa;
-        }
-
-        /* 핵심 원칙 카드 */
-        .principle-card {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 5mm;
-            margin: 3mm 0;
-        }
-
-        .principle-card h4 {
+        .result::before {
+            content: "→ 결과: ";
+            font-weight: 600;
             color: #667eea;
-            font-size: 11pt;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            padding: 4mm 5mm;
+            border-radius: 8px;
+            margin: 5mm 0;
+            font-size: 10pt;
+        }
+
+        .tip-box::before {
+            content: "💡 핵심";
+            display: block;
+            font-weight: 700;
+            color: #92400e;
             margin-bottom: 2mm;
         }
 
-        .principle-card p {
-            font-size: 10pt;
-            color: #555;
+        /* 예시 카드 */
+        .example-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 5mm;
+            margin: 4mm 0;
         }
 
-        /* 템플릿 박스 */
+        .example-card h4 {
+            color: #667eea;
+            font-size: 11pt;
+            margin-bottom: 3mm;
+        }
+
+        .speech-bubble {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 4mm 5mm;
+            margin: 2mm 0;
+            font-size: 10pt;
+            position: relative;
+        }
+
+        .speech-bubble.user {
+            border-color: #667eea;
+            margin-left: 5mm;
+        }
+
+        .speech-bubble.user::before {
+            content: "나:";
+            font-weight: 600;
+            color: #667eea;
+            margin-right: 2mm;
+        }
+
+        /* 원칙 박스 */
+        .principle-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4mm;
+            margin: 5mm 0;
+        }
+
+        .principle-item {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            padding: 5mm;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .principle-item .icon {
+            font-size: 24pt;
+            margin-bottom: 2mm;
+        }
+
+        .principle-item h4 {
+            font-size: 11pt;
+            color: #667eea;
+            margin-bottom: 2mm;
+        }
+
+        .principle-item p {
+            font-size: 9pt;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* 템플릿 */
         .template-box {
-            background: linear-gradient(135deg, #1a1a2e, #2d2d44);
-            color: #fff;
+            background: #1e293b;
+            color: #e2e8f0;
             padding: 6mm;
-            border-radius: 8px;
+            border-radius: 10px;
             margin: 5mm 0;
         }
 
         .template-box h4 {
-            color: #667eea;
+            color: #fbbf24;
             margin-bottom: 4mm;
-            font-size: 12pt;
+            font-size: 11pt;
         }
 
-        .template-box pre {
-            font-family: 'Consolas', monospace;
-            font-size: 9.5pt;
-            line-height: 1.8;
-            color: #e0e0e0;
+        .template-line {
+            margin: 2mm 0;
+            font-size: 10pt;
         }
 
-        .template-box .label {
-            color: #ffd43b;
+        .template-line .label {
+            color: #fbbf24;
+            font-weight: 500;
         }
 
-        /* 요약 박스 */
+        .template-line .example {
+            color: #94a3b8;
+            font-size: 9pt;
+        }
+
+        /* 요약 */
         .summary-box {
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
             padding: 8mm;
             border-radius: 12px;
             text-align: center;
-            margin-top: 10mm;
+            margin-top: 8mm;
         }
 
         .summary-box h3 {
-            color: white;
-            font-size: 14pt;
-            margin-bottom: 5mm;
+            font-size: 13pt;
+            margin-bottom: 4mm;
         }
 
         .summary-box p {
             font-size: 11pt;
-            line-height: 1.9;
-            opacity: 0.95;
+            line-height: 1.8;
         }
 
-        .two-col {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5mm;
+        .summary-box strong {
+            background: rgba(255,255,255,0.2);
+            padding: 1mm 3mm;
+            border-radius: 4px;
         }
 
         @page {
@@ -266,149 +309,185 @@
 
 <!-- 표지 -->
 <div class="page cover">
-    <div class="cover-icon">🤖</div>
-    <h1>클로드 코드<br>효과적 활용 가이드</h1>
-    <p class="subtitle">최선의 결과물을 이끌어내는 질문법</p>
-    <div class="badge">Based on Real Session Data</div>
+    <div class="cover-icon">💬</div>
+    <h1>클로드한테<br>잘 시키는 법</h1>
+    <p class="subtitle">같은 질문도 어떻게 하느냐에 따라<br>결과가 완전히 달라집니다</p>
+    <div class="badge">실전 활용 가이드</div>
 </div>
 
 <!-- 페이지 2 -->
 <div class="page content-page">
     <div class="page-header">
-        <span class="logo">Claude Code Guide</span>
+        <span class="logo">클로드 활용 가이드</span>
         <span class="page-num">01</span>
     </div>
 
-    <h2><span class="num">1</span> 단계별로 명확하게 요청하기</h2>
-    <h3 class="bad">❌ 안 좋은 예</h3>
-    <div class="code-block bad-example">유튜브 채널 만들어줘</div>
-    <h3 class="good">✅ 좋은 예</h3>
-    <div class="code-block good-example">1단계: 이 블로그(sonpt_official)의 "대표가치관" 카테고리 글 전체를 크롤링해줘
-2단계: 크롤링한 내용을 분석해서 유튜브 콘텐츠 기획안을 만들어줘
-3단계: 최신 유튜브 트렌드 100개 이상 분석해서 기획안을 보완해줘</div>
-    <div class="tip">단계를 나누면 각 단계에서 피드백을 줄 수 있고, 방향 수정이 가능합니다</div>
+    <h2><span class="emoji">1️⃣</span> 한 번에 다 시키지 말고, 단계별로</h2>
 
-    <h2><span class="num">2</span> 구체적인 숫자와 기준 제시하기</h2>
-    <h3 class="bad">❌ 안 좋은 예</h3>
-    <div class="code-block bad-example">트렌드 분석해줘</div>
-    <h3 class="good">✅ 좋은 예</h3>
-    <div class="code-block good-example">유튜브 트렌드 100개 이상 분석해줘
-2025-2026 알고리즘 변화, 피트니스 채널 성공 전략 포함해서</div>
-    <div class="tip">"많이", "충분히" 대신 숫자로 기준을 명시하세요</div>
+    <div class="compare-box">
+        <div class="bad-box">
+            유튜브 채널 기획해줘
+        </div>
+        <div class="good-box">
+            1단계: 내 블로그 글 분석해줘<br>
+            2단계: 거기서 영상 주제 10개 뽑아줘<br>
+            3단계: 첫 번째 주제로 대본 써줘
+        </div>
+    </div>
+    <div class="result">단계별로 하면 중간에 방향 수정이 가능합니다. 한 번에 시키면 처음부터 다시 해야 해요.</div>
 
-    <h2><span class="num">3</span> 최종 산출물 형태를 명확히 하기</h2>
-    <h3 class="bad">❌ 안 좋은 예</h3>
-    <div class="code-block bad-example">유튜브 대본 써줘</div>
-    <h3 class="good">✅ 좋은 예</h3>
-    <div class="code-block good-example">시리즈 1 전체 대본 작성해줘
-- 각 회차별 상세 스크립트 (시간 표시 포함)
-- 쇼츠 12개 대본
-- 썸네일 가이드
-- 제작 체크리스트</div>
-    <div class="tip">어떤 파일들이 어떤 형식으로 나와야 하는지 명시하세요</div>
+    <h2><span class="emoji">2️⃣</span> "많이" 대신 숫자로 말하기</h2>
+
+    <div class="compare-box">
+        <div class="bad-box">
+            아이디어 많이 뽑아줘
+        </div>
+        <div class="good-box">
+            아이디어 10개 뽑아줘
+        </div>
+    </div>
+    <div class="result">"많이", "충분히", "적당히"는 사람마다 기준이 달라요. 숫자로 말하면 정확합니다.</div>
+
+    <h2><span class="emoji">3️⃣</span> 결과물 형태를 구체적으로</h2>
+
+    <div class="compare-box">
+        <div class="bad-box">
+            마케팅 전략 짜줘
+        </div>
+        <div class="good-box">
+            마케팅 전략 짜줘<br>
+            - 목표 고객 정의<br>
+            - 채널별 전략 (인스타, 유튜브)<br>
+            - 월별 실행 계획표
+        </div>
+    </div>
+    <div class="result">어떤 항목이 포함되어야 하는지 말해주면, 원하는 형태로 받을 수 있습니다.</div>
+
+    <h2><span class="emoji">4️⃣</span> 배경 정보 충분히 주기</h2>
+
+    <div class="compare-box">
+        <div class="bad-box">
+            홍보 문구 써줘
+        </div>
+        <div class="good-box">
+            PT 센터 홍보 문구 써줘<br>
+            - 타겟: 30대 직장인<br>
+            - 강점: 1:1 맞춤 지도<br>
+            - 톤: 친근하고 신뢰감 있게
+        </div>
+    </div>
+    <div class="result">클로드는 당신의 사업을 몰라요. 설명해줄수록 결과가 정확해집니다.</div>
 </div>
 
 <!-- 페이지 3 -->
 <div class="page content-page">
     <div class="page-header">
-        <span class="logo">Claude Code Guide</span>
+        <span class="logo">클로드 활용 가이드</span>
         <span class="page-num">02</span>
     </div>
 
-    <h2><span class="num">4</span> 참고할 자료와 맥락 제공하기</h2>
-    <h3 class="bad">❌ 안 좋은 예</h3>
-    <div class="code-block bad-example">내 블로그 분석해줘</div>
-    <h3 class="good">✅ 좋은 예</h3>
-    <div class="code-block good-example">블로그 ID: sonpt_official
-카테고리: 대표가치관 (categoryNo=37)
-목표: 78개 글 + 이미지 전체 수집
-용도: 유튜브 콘텐츠 기획 소스로 활용</div>
-    <div class="tip">URL, ID, 카테고리 번호 등 기술적 정보를 정확히 제공하세요</div>
+    <h2><span class="emoji">5️⃣</span> 마음에 안 들면 구체적으로 수정 요청</h2>
 
-    <h2><span class="num">5</span> 검토와 수정을 요청하기</h2>
-    <div class="code-block good-example">기획안 V1 만들어줘 → 확인 →
-트렌드 분석 반영해서 V2로 수정해줘 → 확인 →
-진정성 버전으로 대본 스타일 조정해줘</div>
-    <div class="tip">한 번에 완벽을 기대하지 말고, 반복적으로 다듬으세요</div>
-
-    <h2><span class="num">6</span> 문제 상황에서의 질문법</h2>
-    <div class="two-col">
-        <div>
-            <h3>기술적 장애물</h3>
-            <div class="code-block">WebFetch로 네이버 블로그 접근이 안 되네.
-다른 방법 있어?
-→ API 방식으로 우회 → 성공</div>
+    <div class="compare-box">
+        <div class="bad-box">
+            다시 써줘
         </div>
-        <div>
-            <h3>결과물 수정</h3>
-            <div class="code-block">대본이 너무 딱딱해.
-더 자연스럽고 진정성 있게 수정해줘
-블로그 원문의 따뜻한 어투를 살려서</div>
+        <div class="good-box">
+            너무 딱딱해. 더 친근하게 써줘<br>
+            "~입니다" 대신 "~해요" 체로
         </div>
     </div>
+    <div class="result">"다시 해줘"만 하면 뭐가 문제인지 몰라요. 어디가 어떻게 맘에 안 드는지 말해주세요.</div>
 
-    <h2><span class="num">7</span> 실제 효과적이었던 요청 패턴</h2>
-    <table>
-        <tr><th>요청 유형</th><th>효과적인 패턴</th></tr>
-        <tr><td><strong>크롤링</strong></td><td>블로그ID + 카테고리 + 수집 범위 명시</td></tr>
-        <tr><td><strong>분석</strong></td><td>분석 포인트 개수 + 포함해야 할 관점 지정</td></tr>
-        <tr><td><strong>기획</strong></td><td>시리즈/회차 구조 + 타겟 독자 + 차별점 명시</td></tr>
-        <tr><td><strong>대본</strong></td><td>길이(분) + 구조(훅/본론/CTA) + 톤앤매너 지정</td></tr>
-        <tr><td><strong>수정</strong></td><td>기존 버전 참조 + 변경 포인트 구체화</td></tr>
-    </table>
+    <h2><span class="emoji">6️⃣</span> 예시나 참고할 것 보여주기</h2>
+
+    <div class="compare-box">
+        <div class="bad-box">
+            좋은 제목 만들어줘
+        </div>
+        <div class="good-box">
+            유튜브 제목 만들어줘<br>
+            참고: "~하는 법", "~인 이유" 형식으로<br>
+            예시: "PT 효과 없는 진짜 이유"
+        </div>
+    </div>
+    <div class="result">원하는 스타일의 예시를 보여주면, 그 방향으로 만들어줍니다.</div>
+
+    <div class="tip-box">
+        <strong>반복해서 다듬기</strong><br>
+        처음부터 완벽한 결과를 기대하지 마세요.<br>
+        V1 만들어줘 → 확인 → 이 부분 수정해줘 → V2 → 여기만 더 다듬어줘 → 완성!
+    </div>
+
+    <h2><span class="emoji">📋</span> 실전 예시: 이렇게 대화하세요</h2>
+
+    <div class="example-card">
+        <h4>블로그 글 → 유튜브 대본으로 바꾸기</h4>
+        <div class="speech-bubble user">내 블로그 글 읽어줘 (링크 또는 내용 붙여넣기)</div>
+        <div class="speech-bubble user">이 내용으로 유튜브 대본 써줘. 8분 분량으로, 처음에 시청자 관심 끄는 멘트 넣어서</div>
+        <div class="speech-bubble user">도입부가 좀 길어. 30초 안에 본론 들어가게 줄여줘</div>
+    </div>
+
+    <div class="example-card">
+        <h4>SNS 콘텐츠 기획</h4>
+        <div class="speech-bubble user">내 PT 센터 인스타 콘텐츠 기획해줘</div>
+        <div class="speech-bubble user">타겟은 30대 여성 직장인이고, 일주일에 3개 올릴 거야. 한 달 치 만들어줘</div>
+        <div class="speech-bubble user">2주차 내용이 1주차랑 비슷해. 더 다양하게 바꿔줘</div>
+    </div>
 </div>
 
 <!-- 페이지 4 -->
 <div class="page content-page">
     <div class="page-header">
-        <span class="logo">Claude Code Guide</span>
+        <span class="logo">클로드 활용 가이드</span>
         <span class="page-num">03</span>
     </div>
 
-    <h2><span class="num">8</span> 핵심 원칙 3가지</h2>
+    <h2><span class="emoji">🎯</span> 핵심 원칙 3가지</h2>
 
-    <div class="principle-card">
-        <h4>1️⃣ 맥락을 충분히 제공할 것</h4>
-        <p>클로드는 당신의 블로그, 비즈니스, 타겟 고객을 모릅니다. 배경 정보가 많을수록 결과물이 정확해집니다.</p>
-    </div>
-
-    <div class="principle-card">
-        <h4>2️⃣ 단계별로 확인하며 진행할 것</h4>
-        <p>복잡한 작업은 중간중간 확인하면서 방향을 조정하세요. 한 번에 다 시키면 엉뚱한 결과가 나올 수 있습니다.</p>
-    </div>
-
-    <div class="principle-card">
-        <h4>3️⃣ 구체적인 예시나 기준을 줄 것</h4>
-        <p>"좋게 만들어줘" 보다 "피지컬갤러리 스타일로 해줘" 또는 "8-12분 분량으로 해줘"가 훨씬 효과적입니다.</p>
+    <div class="principle-grid">
+        <div class="principle-item">
+            <div class="icon">📝</div>
+            <h4>배경 설명</h4>
+            <p>클로드는 당신이 뭘 하는 사람인지 몰라요. 상황을 설명해주세요.</p>
+        </div>
+        <div class="principle-item">
+            <div class="icon">🔢</div>
+            <h4>구체적 기준</h4>
+            <p>"적당히" 대신 숫자, 예시, 형식을 명확하게 말해주세요.</p>
+        </div>
+        <div class="principle-item">
+            <div class="icon">🔄</div>
+            <h4>단계별 진행</h4>
+            <p>한 번에 다 시키지 말고, 확인하면서 다듬어가세요.</p>
+        </div>
     </div>
 
     <div class="template-box">
-        <h4>📋 실전 템플릿</h4>
-        <pre><span class="label">[목표]</span>
-- 무엇을 달성하고 싶은지
-
-<span class="label">[배경/자료]</span>
-- 참고할 URL, 파일, 데이터
-
-<span class="label">[산출물 형식]</span>
-- 어떤 형태로 결과물을 받고 싶은지
-- 파일명, 구조, 포함할 섹션 등
-
-<span class="label">[제약/기준]</span>
-- 분량, 개수, 스타일 등 구체적 기준
-
-<span class="label">[참고 사례]</span> (선택)
-- 비슷한 예시나 벤치마킹 대상</pre>
+        <h4>📋 요청할 때 이 순서로 말해보세요</h4>
+        <div class="template-line">
+            <span class="label">1. 뭘 해줘:</span> 블로그 글 써줘 / 기획안 만들어줘 / 분석해줘
+        </div>
+        <div class="template-line">
+            <span class="label">2. 배경:</span> 누구를 위한 건지, 어디에 쓸 건지
+        </div>
+        <div class="template-line">
+            <span class="label">3. 형식:</span> 몇 개, 몇 분, 어떤 구조로
+        </div>
+        <div class="template-line">
+            <span class="label">4. 톤:</span> 친근하게 / 전문적으로 / 재미있게
+        </div>
+        <div class="template-line" style="margin-top:4mm;">
+            <span class="example">예) "30대 직장인 대상 운동 동기부여 글 써줘. 인스타용이라 짧게 5문장으로, 친근한 말투로"</span>
+        </div>
     </div>
 
     <div class="summary-box">
-        <h3>💡 핵심 요약</h3>
+        <h3>기억하세요</h3>
         <p>
-            클로드 코드는<br>
-            <strong>맥락이 많을수록</strong>, <strong>기준이 명확할수록</strong>, <strong>단계가 나뉠수록</strong><br>
-            더 좋은 결과를 냅니다.<br><br>
-            "대충 알아서 해줘"가 아니라<br>
-            <strong>"이런 조건으로, 이런 형식으로, 이만큼 해줘"</strong>라고 요청하세요.
+            클로드는 <strong>잘 물어볼수록</strong> 잘 대답합니다.<br><br>
+            "대충 알아서 해줘" ❌<br>
+            "이런 상황인데, 이런 형식으로, 이만큼 해줘" ✅
         </p>
     </div>
 </div>
